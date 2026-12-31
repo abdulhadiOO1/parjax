@@ -1,0 +1,179 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>Parjax Studio</title><link rel="icon" href="images/favicon/favicon.png">
+<style>
+:root{--ink:#14161a;--gold:#c89b52;--bg:#f6f3ee;--card:#fff;--line:#e9e3d8;--mute:#7b766d}
+*{box-sizing:border-box;margin:0;padding:0}body{font:15px/1.45 Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}[hidden]{display:none!important}
+.btn{background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}.btn.gold{background:linear-gradient(135deg,#e2bd77,#b8863b);color:#1b1409}.btn.soft{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.red{background:#fff;color:#b42318;border:1px solid #f1c7c2}.btn.sm{padding:8px 12px;font-size:13px;border-radius:9px}.btn:disabled{opacity:.5}
+input,select,textarea{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:12px;background:#fff;font-size:16px}input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top,#2a2c33,#0e0f12)}.login form{background:#fff;border-radius:24px;padding:30px;width:100%;max-width:370px;text-align:center}.login img{width:90px;margin:auto}.login h1{margin:8px 0 2px}.login .btn{width:100%;margin-top:16px}
+.side{background:var(--ink);color:#fff;position:fixed;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(5,1fr);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+.side button{color:#b9bcc4;padding:9px 13px;font-size:11px;font-weight:700;min-width:0}.side button i{display:block;font-style:normal;font-size:19px}.side button.on{color:var(--gold)}.brand{display:none}
+main{padding:18px 14px 160px;max-width:1100px;margin:auto}
+@media(min-width:900px){.side{display:flex;inset:0 auto 0 0;width:220px;flex-direction:column;padding:16px 10px}.side button{flex:0;text-align:left;display:flex;gap:12px;align-items:center;font-size:14px;padding:11px 14px;border-radius:10px}.side button i{font-size:18px;width:24px}.side button.on{background:#262930}.brand{display:block;font-weight:900;letter-spacing:.14em;color:var(--gold);padding:6px 14px 20px}main{margin-left:220px;padding:28px 34px 60px}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}.top h2{font-size:24px}.acts{display:flex;gap:8px;flex-wrap:wrap}
+.hero{background:linear-gradient(120deg,#14161a,#33302a);color:#fff;border-radius:22px;padding:22px;margin-bottom:16px}.hero b{color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}@media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}.stat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left}.stat b{display:block;font-size:30px}.stat span{color:var(--mute);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:1100px){.grid{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 10px #0000000a}.card .pad{padding:12px;overflow-wrap:anywhere}.pic{aspect-ratio:4/5;background:#efeae1;display:grid;place-items:center;color:#b5ad9f;font-size:30px}.pic img{width:100%;height:100%;object-fit:cover}.card small{color:var(--mute);display:block}
+.row{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:8px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;overflow-wrap:anywhere}.row .t{flex:1;min-width:150px}.row small{color:var(--mute);display:block}.row.sub{margin-left:24px}
+.tag{display:inline-block;background:#f3ead8;color:#7a5a22;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700}.tag.off{background:#eee;color:#888}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}@media(min-width:700px){.filters{grid-template-columns:2fr 1fr 1fr}}.filters input:first-child{grid-column:1/-1}@media(min-width:700px){.filters input:first-child{grid-column:auto}}
+.box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}.two{display:grid;gap:0 14px}@media(min-width:700px){.two{grid-template-columns:1fr 1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700}.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.drops{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.drop{position:relative;aspect-ratio:4/5;border:2px dashed #d5c9b0;border-radius:14px;overflow:hidden;display:grid;place-items:center;text-align:center;font-size:12px;color:var(--mute);background:#fdfbf7}.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.drop input{position:absolute;inset:0;opacity:0;cursor:pointer;padding:0}.drop .del{position:absolute;top:5px;right:5px;background:#000c;color:#fff;border-radius:99px;width:28px;height:28px;z-index:2}.drop.busy:after{content:"Uploading...";position:absolute;inset:0;background:#fffd;display:grid;place-items:center;font-weight:700}.drop.wide{aspect-ratio:16/7}
+.savebar{position:sticky;bottom:118px;background:#f6f3eef2;padding:10px 0;display:flex;gap:8px;flex-wrap:wrap;z-index:5}@media(min-width:900px){.savebar{bottom:0}}.savebar .btn{flex:1}
+.colorrow{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center;margin-bottom:8px}.colorrow .drop{aspect-ratio:1;font-size:10px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:14px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;z-index:50;max-width:92vw;display:none;font-weight:600}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+
+.grp,.visit{display:none}.task{display:block;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.task b{display:block;font-size:16px}.task span{font-size:13px;color:var(--mute)}
+.task:hover,.stat:hover{border-color:var(--ink)}.tasks{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}.ask{margin:6px 0 10px}
+.hero{background:var(--ink);border-radius:12px}.card,.box,.row{border-radius:10px;box-shadow:none}
+@media(min-width:900px){.side{width:230px;overflow-y:auto}.side .grp{display:block;margin:14px 12px 4px;font-size:12px;color:#80838c}.side .visit{display:block;margin-top:14px;padding:10px 12px;border:1px solid #555;border-radius:8px;color:#fff;text-align:center;text-decoration:none}.side button.on{background:#ffffff14;border-radius:8px}main{margin-left:250px}}
+</style></head><body><div id="app"></div><div id="toast" role="status"></div>
+<script src="js/config.js"></script><script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SIZES=["XS","S","M","L","XL","2XL","3XL","4XL","5XL","6XL","7XL"],DEF=SIZES.slice(0,9);
+let token="",D=null,view="home",F={q:"",cat:"",sub:""},dirtyUploads=0;
+try{token=sessionStorage.getItem("pj_adm")||""}catch(e){}
+function toast(t){const m=$("#toast");m.textContent=t;m.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>m.style.display="none",3500)}
+async function api(b){let r;try{r=await(await fetch(CONFIG.API,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...b,token})})).json()}catch(e){throw new Error("No connection. Check internet and the Apps Script deployment.")}
+  if(r.expired){token="";login()}if(!r.ok)throw new Error(r.error||"Failed");return r}
+const safe=f=>async(...a)=>{try{await f(...a)}catch(e){toast(e.message)}};
+function login(){$("#app").innerHTML='<div class="login"><form id="lf"><img src="images/click-logo.png" alt=""><h1>Parjax Studio</h1><p style="color:#777">Manage your whole website</p><label>Password</label><input type="password" id="pw" required autocomplete="current-password"><button class="btn gold">Sign in</button></form></div>';
+  $("#lf").onsubmit=safe(async e=>{e.preventDefault();const b=$("#lf .btn");b.disabled=true;try{token=(await api({action:"adminLogin",password:$("#pw").value})).token}finally{b.disabled=false}try{sessionStorage.setItem("pj_adm",token)}catch(x){}await load()})}
+async function load(){if(!D)$("#app").innerHTML='<p class="empty">Loading your website...</p>';D=(await api({action:"adminData"})).rows;render()}
+const NAV=[["home","⌂","Dashboard"],["products","👕","Products"],["categories","🗂","Categories"],["banners","🖼","Banners"],["texts","✏️","Page text"],["faqs","❓","FAQs"],["settings","⚙️","Logo & settings"],["inbox","✉️","Inbox"]];
+function shell(html){$("#app").innerHTML='<nav class="side"><div class="brand">PARJAX STUDIO</div>'+NAV.map(n=>({products:'<p class="grp">Shop</p>',banners:'<p class="grp">Website design</p>',inbox:'<p class="grp">Customers</p>'}[n[0]]||"")+'<button data-nav="'+n[0]+'" class="'+(view===n[0]?"on":"")+'"><i>'+n[1]+"</i>"+n[2]+"</button>").join("")+'<a class="visit" href="index.html" target="_blank">View website</a>'+'<button data-act="out"><i>⏻</i>Sign out</button></nav><main>'+html+"</main>";scrollTo(0,0)}
+const top_=(t,a="")=>'<div class="top"><h2>'+t+'</h2><div class="acts">'+a+"</div></div>";
+const mains=()=>D.Categories.filter(c=>!c.Parent).sort((a,b)=>a.Sort-b.Sort);
+const kids=n=>D.Categories.filter(c=>n&&c.Parent===n).sort((a,b)=>a.Sort-b.Sort);
+const opts=(list,sel,first)=>(first!==undefined?'<option value="">'+first+"</option>":"")+list.concat(sel&&!list.includes(sel)?[sel]:[]).map(o=>"<option"+(o===sel?" selected":"")+">"+esc(o)+"</option>").join("");
+const state=r=>String(r.Active||"Yes")==="Yes"?'<span class="tag">Live</span>':'<span class="tag off">Hidden</span>';
+function render(){({home,products,categories,banners,faqs,texts,settings,inbox})[view]()}
+function home(){
+  const fresh=D.Inquiries.filter(x=>x.Status==="New").length+D.Quotes.filter(x=>x.Status==="New").length;
+  shell('<div class="hero"><h2>Welcome to <b>Parjax Studio</b></h2><p>Add products, change banners and edit any wording of your website.</p><div class="acts" style="margin-top:14px"><button class="btn gold" data-act="newProduct">＋ Add product</button><button class="btn soft" data-act="bulk">⚡ Upload many photos</button><a class="btn soft" href="index.html" target="_blank">View website</a></div></div><div class="stats">'+
+  [["products",D.Products.length,"Products"],["categories",D.Categories.length,"Categories"],["banners",D.Banners.length,"Banners"],["inbox",fresh,"New messages"]].map(s=>'<button class="stat" data-nav="'+s[0]+'"><b>'+s[1]+"</b><span>"+s[2]+"</span></button>").join("")+"</div>"+'<h3 class="ask">What do you want to change?</h3><div class="tasks"><button class="task" data-nav="settings"><b>Change logo</b><span>Logos, hero photo, colour, contact, social links</span></button><button class="task" data-nav="banners"><b>Banners</b><span>Add a new banner or change an old one</span></button><button class="task" data-nav="texts"><b>Page text</b><span>Edit the wording on each page</span></button><button class="task" data-nav="products"><b>Products</b><span>Add, edit or hide products</span></button><button class="task" data-nav="categories"><b>Categories</b><span>Arrange categories and sub categories</span></button><button class="task" data-nav="inbox"><b>Inbox</b><span>Read quote requests and inquiries</span></button></div>');
+}
+function products(){
+  shell(top_("Products",'<button class="btn soft" data-act="bulk">⚡ Many photos</button><button class="btn gold" data-act="newProduct">＋ Add</button>')+'<div class="filters"><input id="fq" placeholder="Search name or ID" value="'+esc(F.q)+'"><select id="fc">'+opts(mains().map(c=>c.Name),F.cat,"All categories")+'</select><select id="fs">'+opts(kids(F.cat).map(c=>c.Name),F.sub,"All sub categories")+'</select></div><div id="pl"></div>');
+  const draw=()=>{const L=D.Products.filter(p=>(!F.q||(p.Name+" "+p.ID).toLowerCase().includes(F.q.toLowerCase()))&&(!F.cat||p.Category===F.cat)&&(!F.sub||p["Sub Category"]===F.sub));
+    $("#pl").innerHTML=L.length?'<div class="grid">'+L.map(p=>'<div class="card"><div class="pic">'+(p["Image 1"]?'<img loading="lazy" src="'+esc(p["Image 1"])+'" alt="">':"👕")+'</div><div class="pad"><b>'+esc(p.Name)+"</b><small>"+esc(p.ID)+" · "+esc(p.Category)+(p["Sub Category"]?" › "+esc(p["Sub Category"]):"")+"</small>"+state(p)+'<div class="acts" style="margin-top:8px"><button class="btn sm" data-edit="'+esc(p.ID)+'">Edit</button><button class="btn soft sm" data-copy="'+esc(p.ID)+'">Copy</button><button class="btn red sm" data-del="Products|'+esc(p.ID)+'">✕</button></div></div></div>').join("")+"</div>":'<p class="empty">No products here yet.</p>'};
+  draw();$("#fq").oninput=e=>{F.q=e.target.value;draw()};$("#fc").onchange=e=>{F.cat=e.target.value;F.sub="";products()};$("#fs").onchange=e=>{F.sub=e.target.value;draw()};
+}
+function nextId(){let n=D.Products.reduce((m,p)=>Math.max(m,+(String(p.ID).match(/\d+$/)||[0])[0]),0);return "P"+String(n+1).padStart(3,"0")}
+/* ---- photo upload: shrink in the browser, then send to Drive ---- */
+async function upload(file){
+  const img=await createImageBitmap(file,{imageOrientation:"from-image"}),k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement("canvas");
+  c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext("2d"),png=file.type==="image/png",mime=png?"image/png":"image/jpeg";
+  if(!png){x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height)}x.drawImage(img,0,0,c.width,c.height);
+  return (await api({action:"adminUpload",name:file.name,mime,base64:c.toDataURL(mime,.85).split(",")[1]})).url;
+}
+const drop=(name,url,cls="")=>'<div class="drop '+cls+'" data-drop="'+esc(name)+'" data-url="'+esc(url||"")+'">'+dropInner(url)+"</div>";
+const dropInner=url=>(url?'<img src="'+esc(url)+'" alt=""><button type="button" class="del" data-clear>✕</button>':"<span>＋<br>Add photo</span>")+'<input type="file" accept="image/*">';
+const urlOf=n=>{const d=$('[data-drop="'+n+'"]');return d?d.dataset.url:""};
+document.addEventListener("change",safe(async e=>{const i=e.target.closest(".drop input");if(!i||!i.files[0])return;const d=i.closest(".drop");d.classList.add("busy");dirtyUploads++;
+  try{d.dataset.url=await upload(i.files[0]);d.innerHTML=dropInner(d.dataset.url);toast("Photo uploaded")}finally{d.classList.remove("busy");dirtyUploads--}}));
+function productForm(p,isNew){
+  const sizes=p.Sizes?String(p.Sizes).split(",").map(s=>s.trim()):DEF,gen=p.For||"Unisex";
+  const colors=isNew&&!p._colors?[]:(p._colors||D.Colors.filter(c=>String(c["Product ID"])===String(p.ID)));
+  const crow=(c={})=>'<div class="colorrow">'+drop("c"+Math.random().toString(36).slice(2),c["Image 1"])+'<input class="cname" placeholder="Colour name" value="'+esc(c.Color||"")+'" data-i2="'+esc(c["Image 2"]||"")+'" data-i3="'+esc(c["Image 3"]||"")+'"><button type="button" class="btn red sm" data-rmcolor>✕</button></div>';
+  shell(top_(isNew?"New product":"Edit product",'<button class="btn soft sm" data-nav="products">← Back</button>')+'<form id="f"><div class="box"><label style="margin-top:0">Photos (tap a box)</label><div class="drops">'+[1,2,3].map(i=>drop("img"+i,p["Image "+i])).join("")+'</div></div><div class="box"><div class="two"><div><label>Product name</label><input id="name" required value="'+esc(p.Name||"")+'"></div><div><label>Product ID</label><input id="pid" required value="'+esc(p.ID||nextId())+'"></div><div><label>Category ▾</label><select id="cat" required>'+opts(mains().map(c=>c.Name),p.Category,"Choose...")+'</select></div><div><label>Sub category ▾</label><select id="sub">'+opts(kids(p.Category).map(c=>c.Name),p["Sub Category"],"Choose...")+'</select></div></div><label>For</label><div class="chips" id="gen">'+["Men","Women","Unisex"].map(g=>'<button type="button" class="'+(g===gen?"on":"")+'">'+g+"</button>").join("")+'</div><label>Sizes</label><div class="chips" id="sizes">'+SIZES.map(s=>'<button type="button" class="'+(sizes.includes(s)?"on":"")+'">'+s+'</button>').join("")+'</div><label>Description (optional)</label><textarea id="desc" rows="4">'+esc(p.Description||"")+'</textarea><label>Show on website</label><select id="act">'+opts(["Yes","No"],p.Active||"Yes")+'</select></div><div class="box"><label style="margin-top:0">Colours (optional)</label><div id="colors">'+colors.map(crow).join("")+'</div><button type="button" class="btn soft sm" id="addc">＋ Add colour</button></div><div class="savebar"><button class="btn gold" value="save">Save</button><button class="btn" value="next">Save and add next</button></div></form>');
+  $("#cat").onchange=e=>$("#sub").innerHTML=opts(kids(e.target.value).map(c=>c.Name),"","Choose...");
+  $("#gen").onclick=e=>{if(e.target.tagName==="BUTTON")$$("#gen button").forEach(b=>b.classList.toggle("on",b===e.target))};
+  $("#sizes").onclick=e=>{if(e.target.tagName==="BUTTON")e.target.classList.toggle("on")};
+  $("#addc").onclick=()=>$("#colors").insertAdjacentHTML("beforeend",crow());
+  $("#colors").onclick=e=>{if(e.target.closest("[data-rmcolor]"))e.target.closest(".colorrow").remove()};
+  $("#f").onsubmit=safe(async e=>{e.preventDefault();if(dirtyUploads)return toast("Wait, a photo is still uploading");
+    const next=e.submitter&&e.submitter.value==="next",row={ID:$("#pid").value.trim(),Name:$("#name").value.trim(),For:$("#gen .on").textContent,Category:$("#cat").value,"Sub Category":$("#sub").value,Sizes:$$("#sizes .on").map(b=>b.textContent).join(", "),"Image 1":urlOf("img1"),"Image 2":urlOf("img2"),"Image 3":urlOf("img3"),Description:$("#desc").value.trim(),Active:$("#act").value};
+    const cl=$$(".colorrow").map(r=>({Color:$(".cname",r).value.trim(),"Image 1":$(".drop",r).dataset.url,"Image 2":$(".cname",r).dataset.i2,"Image 3":$(".cname",r).dataset.i3}));
+    $$(".savebar .btn").forEach(b=>b.disabled=true);
+    try{await api({action:"adminSave",sheet:"Products",row,orig:isNew?"":p.ID,colors:cl});toast("Saved");await load();
+      if(next)productForm({Category:row.Category,"Sub Category":row["Sub Category"],For:row.For,Sizes:row.Sizes},true);else{view="products";render()}}
+    finally{$$(".savebar .btn").forEach(b=>b.disabled=false)}});
+}
+function bulk(){
+  view="products";
+  shell(top_("Upload many photos",'<button class="btn soft sm" data-nav="products">← Back</button>')+'<form class="box" id="bf"><p>Each photo becomes one product. Choose the category once, then select all photos.</p><div class="two"><div><label>Category ▾</label><select id="cat" required>'+opts(mains().map(c=>c.Name),F.cat,"Choose...")+'</select></div><div><label>Sub category ▾</label><select id="sub">'+opts(kids(F.cat).map(c=>c.Name),F.sub,"Choose...")+'</select></div><div><label>For</label><select id="gen">'+opts(["Unisex","Men","Women"],"Unisex")+'</select></div><div><label>Name (number is added)</label><input id="name" placeholder="Leave empty to use sub category"></div></div><label>Photos</label><input type="file" id="files" accept="image/*" multiple required><p id="prog" style="margin:12px 0;font-weight:700"></p><button class="btn gold">⚡ Create products</button></form>');
+  $("#cat").onchange=e=>$("#sub").innerHTML=opts(kids(e.target.value).map(c=>c.Name),"","Choose...");
+  $("#bf").onsubmit=safe(async e=>{e.preventDefault();const files=[...$("#files").files],btn=$("#bf .btn");btn.disabled=true;let done=0;const failed=[];
+    const cat=$("#cat").value,sub=$("#sub").value,gen=$("#gen").value,base=$("#name").value.trim()||sub||cat;
+    let id=+nextId().slice(1);
+    for(const file of files){$("#prog").textContent="Uploading "+(done+failed.length+1)+" of "+files.length+"... keep this page open";
+      try{const url=await upload(file),pid="P"+String(id).padStart(3,"0");await api({action:"adminSave",sheet:"Products",row:{ID:pid,Name:base+" "+pid.slice(1),For:gen,Category:cat,"Sub Category":sub,Sizes:DEF.join(", "),"Image 1":url,Active:"Yes"},orig:""});id++;done++}
+      catch(err){failed.push(file.name+": "+err.message);if(!token)return}}
+    await load();toast(done+" products created"+(failed.length?", "+failed.length+" failed":""));if(failed.length)alert(failed.join("\n"))});
+}
+function categories(){
+  const row=(c,sub)=>'<div class="row'+(sub?" sub":"")+'"><div class="t"><b>'+(sub?"↳ ":"")+esc(c.Name)+"</b><small>"+(sub?esc(c.Parent):kids(c.Name).length+" sub categories")+"</small></div>"+state(c)+(sub?"":'<button class="btn soft sm" data-addsub="'+esc(c.Name)+'">＋ Sub</button>')+'<button class="btn sm" data-cat="'+esc(c.ID)+'">Edit</button><button class="btn red sm" data-del="Categories|'+esc(c.ID)+'">✕</button></div>';
+  shell(top_("Categories",'<button class="btn gold" data-addsub="">＋ Main category</button>')+mains().map(c=>'<details style="margin-bottom:8px"'+(F.open===c.Name?" open":"")+'><summary class="row" style="cursor:pointer" data-open="'+esc(c.Name)+'"><div class="t"><b>▾ '+esc(c.Name)+"</b><small>"+kids(c.Name).length+" sub categories</small></div></summary>"+row(c)+kids(c.Name).map(k=>row(k,1)).join("")+"</details>").join(""));
+}
+/* generic editor for categories, banners and FAQs */
+const FORMS={Categories:[["Name","Name"],["Parent","Inside main category (empty = main)","parent"],["Image URL","Photo","img"],["Sort","Order number","num"],["Active","Show on website","yn"]],
+ Banners:[["Image URL","Banner photo (wide)","wide"],["Title","Title"],["Subtitle","Subtitle"],["Button Text","Button text"],["Button URL","Button link","link"],["Sort","Order number","num"],["Active","Show on website","yn"]],
+ FAQs:[["Question","Question"],["Answer","Answer","area"],["Sort","Order number","num"],["Active","Show on website","yn"]]};
+function editor(tab,r){
+  const isNew=!r.ID,back=tab.toLowerCase(),links=[["products.html","All products"],["quote.html","Quote form"],["contact.html","Contact"],["about.html","About"]].concat(mains().map(c=>["categories.html?cat="+encodeURIComponent(c.Name),c.Name]));
+  shell(top_((isNew?"Add ":"Edit ")+tab,'<button class="btn soft sm" data-nav="'+back+'">← Back</button>')+'<form class="box" id="f">'+FORMS[tab].map(([k,l,t])=>{const v=r[k]??"";
+    return "<label>"+l+"</label>"+(t==="img"||t==="wide"?'<div style="max-width:'+(t==="wide"?"100%":"180px")+'">'+drop(k,v,t==="wide"?"wide":"")+"</div>":t==="area"?'<textarea rows="5" data-k="'+k+'">'+esc(v)+"</textarea>":t==="yn"?'<select data-k="'+k+'">'+opts(["Yes","No"],v||"Yes")+"</select>":t==="parent"?'<select data-k="'+k+'">'+opts(mains().map(c=>c.Name).filter(n=>n!==r.Name),v,"None (main category)")+"</select>":t==="link"?'<select data-k="'+k+'"><option value="">No button</option>'+links.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===v?" selected":"")+">"+esc(x[1])+"</option>").join("")+"</select>":'<input data-k="'+k+'" value="'+esc(v)+'"'+(t==="num"?' inputmode="numeric"':"")+(k==="Name"||k==="Question"?" required":"")+">")}).join("")+'<div class="savebar"><button class="btn gold">Save</button></div></form>');
+  $("#f").onsubmit=safe(async e=>{e.preventDefault();if(dirtyUploads)return toast("Wait, a photo is still uploading");const row={ID:r.ID||""};
+    FORMS[tab].forEach(([k,,t])=>row[k]=t==="img"||t==="wide"?urlOf(k):$('[data-k="'+k+'"]').value.trim());
+    if(tab==="Banners"&&!row["Image URL"])return toast("Add a banner photo first");
+    $(".savebar .btn").disabled=true;try{await api({action:"adminSave",sheet:tab,row,orig:r.ID||""});toast("Saved");view=back;await load()}finally{const b=$(".savebar .btn");if(b)b.disabled=false}});
+}
+function banners(){shell(top_("Banners",'<button class="btn gold" data-new="Banners">＋ Add banner</button>')+'<div class="box"><b>1. Hero section (top of home page)</b><p>The banners below slide at the top. The plain hero background photo is changed in Logo &amp; settings.</p><button class="btn soft sm" data-nav="settings">Hero background</button></div><div class="box"><b>2. Category pictures (lower on home page)</b><p>Each category has its own picture.</p><button class="btn soft sm" data-nav="categories">Category pictures</button></div><h3 style="margin:14px 0 10px">Hero slider banners</h3>'+(D.Banners.map(b=>'<div class="card" style="margin-bottom:10px">'+(b["Image URL"]?'<div class="pic" style="aspect-ratio:16/7"><img src="'+esc(b["Image URL"])+'" alt=""></div>':"")+'<div class="pad"><b>'+esc(b.Title||"Banner")+"</b><small>"+esc(b.Subtitle)+"</small>"+state(b)+'<div class="acts" style="margin-top:8px"><button class="btn sm" data-row="Banners|'+esc(b.ID)+'">Edit</button><button class="btn red sm" data-del="Banners|'+esc(b.ID)+'">Delete</button></div></div></div>').join("")||'<p class="empty">No banners yet. The black hero section is shown.</p>'))}
+function faqs(){shell(top_("FAQs",'<button class="btn gold" data-new="FAQs">＋ Add question</button>')+D.FAQs.slice().sort((a,b)=>a.Sort-b.Sort).map(f=>'<div class="row"><div class="t"><b>'+esc(f.Question)+"</b><small>"+esc(f.Answer)+"</small></div>"+state(f)+'<button class="btn sm" data-row="FAQs|'+esc(f.ID)+'">Edit</button><button class="btn red sm" data-del="FAQs|'+esc(f.ID)+'">✕</button></div>').join(""))}
+let TQ="",TP="Home";
+function texts(){
+  const pages=[...new Set(D.Texts.map(t=>t.Page))];
+  shell(top_("Website text")+'<div class="box"><p>Choose a page, change the wording, press Save. Empty box means the original stays.</p><div class="two"><div><label>Page ▾</label><select id="tp">'+opts(pages,TP)+'</select></div><div><label>Search all pages</label><input id="tq" value="'+esc(TQ)+'" placeholder="Type a word"></div></div></div><div id="tl"></div>');
+  const draw=()=>{const L=D.Texts.map((t,i)=>[t,i]).filter(([t])=>TQ?(t["Original Text"]+" "+t["New Text"]).toLowerCase().includes(TQ.toLowerCase()):t.Page===TP);
+    $("#tl").innerHTML=L.map(([t,i])=>'<div class="box"><small style="color:#888">'+esc(t.Page)+"</small><div><b>"+esc(t["Original Text"])+'</b></div><textarea rows="2" data-t="'+i+'" placeholder="New wording" style="margin:8px 0">'+esc(t["New Text"])+'</textarea><button class="btn sm" data-savet="'+i+'">Save</button></div>').join("")||'<p class="empty">Nothing found.</p>'};
+  draw();$("#tp").onchange=e=>{TP=e.target.value;TQ="";$("#tq").value="";draw()};$("#tq").oninput=e=>{TQ=e.target.value;draw()};
+}
+const SET=[["Contact",[["whatsapp","WhatsApp number (with 92, no +)"],["contactEmail","Email shown on website"]]],["Logos and photos",[["logoUrl","Header and footer logo","img"],["introLogoUrl","Opening screen logo","img"],["clickLogoUrl","Logo between pages","img"],["heroImage","Home page hero background","wide"],["certificateImage","Certificate photo","img"]]],["Look",[["themeColor","Main dark colour","color"],["fontFamily","Website font (Google Fonts name, e.g. Poppins)"],["paymentMethods","Payment methods (comma between)"]]],
+ ["Social media links",["facebook","instagram","x","linkedin","tiktok","threads"].map(k=>[k,k[0].toUpperCase()+k.slice(1)])],["Show or hide sections",[["showTopBar","Top black bar"],["showLanguage","Language box"],["showMovingStrip","Moving category strip"],["showCategories","Categories section"],["showAbout","About section"],["showWhy","Why choose us"],["showFaqs","FAQs on home"],["showQuoteBox","Custom order box"],["showSocial","Social links"],["showPayments","Payment methods"]].map(x=>[...x,"yn"])]];
+const setting=k=>{const r=D.Settings.find(s=>s.Key===k);return r?String(r.Value):""};
+function settings(){
+  shell(top_("Settings")+'<form id="f">'+SET.map(([g,list])=>'<div class="box"><h3>'+g+'</h3><div class="two">'+list.map(([k,l,t])=>{const v=setting(k);return "<div><label>"+l+"</label>"+(t==="img"||t==="wide"?'<div style="max-width:'+(t==="wide"?"100%":"150px")+'">'+drop(k,v,t==="wide"?"wide":"")+"</div>":t==="yn"?'<select data-s="'+k+'">'+opts(["Yes","No"],v||"Yes")+"</select>":'<input data-s="'+k+'" type="'+(t==="color"?"color":"text")+'" value="'+esc(v||(t==="color"?"#000000":""))+'"'+(t==="color"?' style="height:48px"':"")+">")+"</div>"}).join("")+"</div></div>").join("")+'<div class="savebar"><button class="btn gold">Save settings</button></div></form>');
+  $("#f").onsubmit=safe(async e=>{e.preventDefault();if(dirtyUploads)return toast("Wait, a photo is still uploading");const all=SET.flatMap(g=>g[1]),changed=[];
+    all.forEach(([k,,t])=>{const v=t==="img"||t==="wide"?urlOf(k):$('[data-s="'+k+'"]').value.trim(),was=setting(k)||(t==="yn"?"Yes":t==="color"?"#000000":"");if(v!==was)changed.push({Key:k,Value:v})});
+    if(!changed.length)return toast("Nothing changed");const b=$(".savebar .btn");b.disabled=true;
+    try{for(const row of changed)await api({action:"adminSave",sheet:"Settings",row,orig:row.Key});toast("Saved");await load()}finally{b.disabled=false}});
+}
+let IB="All",IQ="";
+function inbox(){
+  const all=D.Inquiries.map(x=>["Inquiries",x,x["Inquiry ID"]]).concat(D.Quotes.map(x=>["Quotes",x,x["Quote ID"]])).sort((a,b)=>String(b[1].Date).localeCompare(String(a[1].Date)));
+  const pick=()=>all.filter(([t,x])=>(IB==="All"||t===IB)&&JSON.stringify(x).toLowerCase().includes(IQ.toLowerCase()));
+  shell(top_("Inbox",'<button class="btn soft" id="csv">Download Excel (CSV)</button>')+'<div class="chips" style="margin-bottom:10px">'+[["All","All"],["Quotes","Quote requests"],["Inquiries","Inquiries"]].map(([k,t])=>'<button data-ib="'+k+'" class="'+(IB===k?"on":"")+'">'+t+" ("+all.filter(a=>k==="All"||a[0]===k).length+")</button>").join("")+'</div><input id="iq" placeholder="Search name, country, email, product" value="'+esc(IQ)+'" style="margin-bottom:12px"><div id="il"></div>');
+  const draw=()=>{$("#il").innerHTML=pick().map(([tab,x,id])=>'<div class="box"><span class="tag'+(x.Status==="New"?"":" off")+'">'+esc(x.Status||"New")+"</span> <b>"+esc(x.Name)+"</b> · "+(tab==="Quotes"?"Quote request":"Inquiry")+Object.entries(x).filter(([k,v])=>v!==""&&!/Status|Name|ID$/.test(k)).map(([k,v])=>'<div><small style="color:#888">'+esc(k)+":</small> "+esc(k==="Date"?new Date(v).toLocaleString():v)+"</div>").join("")+'<div class="acts" style="margin-top:10px"><a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/'+String(x.Phone).replace(/\D/g,"")+'">WhatsApp</a><a class="btn soft sm" href="mailto:'+encodeURIComponent(x.Email)+'">Email</a><button class="btn soft sm" data-done="'+tab+"|"+esc(id)+'">Mark done</button><button class="btn red sm" data-del="'+tab+"|"+esc(id)+'">Delete</button></div></div>').join("")||'<p class="empty">No messages.</p>'};
+  draw();$("#iq").oninput=e=>{IQ=e.target.value;draw()};
+  $$("[data-ib]").forEach(b=>b.onclick=()=>{IB=b.dataset.ib;inbox()});
+  $("#csv").onclick=()=>{const L=pick().map(([t,x])=>({Type:t,...x}));const k=[...new Set(L.flatMap(Object.keys))];
+    const q=v=>{v=String(v??"");if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+[k.map(q)].concat(L.map(r=>k.map(c=>q(r[c])))).join("\r\n")],{type:"text/csv"}));a.download="parjax-inbox.csv";a.click()};
+}
+const split=v=>{const i=v.indexOf("|");return [v.slice(0,i),v.slice(i+1)]};
+document.addEventListener("click",safe(async e=>{
+  const o=e.target.closest("[data-open]");if(o){F.open=F.open===o.dataset.open?"":o.dataset.open}
+  if(e.target.closest("[data-clear]")){e.preventDefault();const d=e.target.closest(".drop");d.dataset.url="";d.innerHTML=dropInner("");return}
+  const b=e.target.closest("button");if(!b)return;const s=b.dataset;
+  if(s.nav){view=s.nav;render()}
+  else if(s.act==="newProduct"){view="products";productForm({Category:F.cat,"Sub Category":F.sub},true)}
+  else if(s.act==="bulk")bulk();
+  else if(s.act==="out"){try{await api({action:"adminLogout"})}finally{token="";D=null;try{sessionStorage.removeItem("pj_adm")}catch(x){}login()}}
+  else if(s.edit)productForm(D.Products.find(p=>String(p.ID)===s.edit),false);
+  else if(s.copy){const p=D.Products.find(p=>String(p.ID)===s.copy);productForm({...p,ID:nextId(),_colors:D.Colors.filter(c=>String(c["Product ID"])===s.copy)},true)}
+  else if(s.cat)editor("Categories",D.Categories.find(c=>String(c.ID)===s.cat));
+  else if(s.addsub!==undefined)editor("Categories",{Parent:s.addsub,Sort:(s.addsub?kids(s.addsub):mains()).length+1});
+  else if(s.new)editor(s.new,{Sort:D[s.new].length+1});
+  else if(s.row){const [t,id]=split(s.row);editor(t,D[t].find(r=>String(r.ID)===id))}
+  else if(s.del){const [t,id]=split(s.del);if(confirm("Delete this?")){await api({action:"adminDelete",sheet:t,id});toast("Deleted");await load()}}
+  else if(s.done){const [t,id]=split(s.done),key=t==="Quotes"?"Quote ID":"Inquiry ID";await api({action:"adminSave",sheet:t,row:{[key]:id,Status:"Done"},orig:id});await load()}
+  else if(s.savet){const t=D.Texts[s.savet],v=$('[data-t="'+s.savet+'"]').value.trim();b.disabled=true;try{await api({action:"adminSave",sheet:"Texts",row:{"Original Text":t["Original Text"],"New Text":v},orig:t["Original Text"]});t["New Text"]=v;toast("Saved")}finally{b.disabled=false}}
+}));
+token?safe(async()=>{await load()})():login();
+</script></body></html>

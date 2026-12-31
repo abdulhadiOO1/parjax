@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN.com/index.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/products.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/quote.html</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/products.html?cat=Sports+Wear</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/products.html?cat=Casual+Wear</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/products.html?cat=Fitness+Wear</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/products.html?cat=Bavarian+Wear</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/products.html?cat=Fight+Wear</loc></url>
+  <url><loc>https://YOUR-DOMAIN.com/products.html?cat=Accessories</loc></url>
+</urlset>
